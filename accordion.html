@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accordion</title>
+</head>
+
+<body>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        list-style: none;
+        text-decoration: none;
+        border: none;
+        font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande",
+          "Lucida Sans", Arial, sans-serif;
+      }
+
+      section{
+        max-width: 800px;
+        margin: 5vw auto;
+      }
+
+      section ul li h2{
+        background: rgb(99, 123, 190);
+        color: white;
+        padding: 5px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      
+      section ul li button{
+        background: white;
+        color: black;
+        padding: 3px 10px;
+      }
+
+      section ul li p{
+        height: 0px;
+        transition: 1s height;
+        overflow: hidden;
+        
+      }
+
+    </style>
+    <section>
+        <h1>Atividade Accordion</h1>
+        <ul>
+            <li>
+                <h2>Accordion One
+                    <button onclick="abrir(this)">+</button>
+                </h2>
+
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatum nobis, pariatur similique
+                    veritatis id reprehenderit expedita, sed, tempora odio sapiente voluptatibus iste maxime molestiae
+                    quo. Eum vitae saepe voluptatibus sed!</p>
+            </li>
+            <li>
+                <h2>Accordion Two
+                   <button onclick="abrir(this)">+</button>
+                </h2>
+                
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatum nobis, pariatur similique
+                    veritatis id reprehenderit expedita, sed, tempora odio sapiente voluptatibus iste maxime molestiae
+                    quo. Eum vitae saepe voluptatibus sed!</p>
+            </li>
+            <li>
+                <h2>Accordion Three
+                    <button onclick="abrir(this)">+</button>
+                </h2>
+
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatum nobis, pariatur similique
+                    veritatis id reprehenderit expedita, sed, tempora odio sapiente voluptatibus iste maxime molestiae
+                    quo. Eum vitae saepe voluptatibus sed!</p>
+            </li>
+            <li>
+                <h2>Accordion Four
+                    <button onclick="abrir(this)">+</button>
+                </h2>
+
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatum nobis, pariatur similique
+                    veritatis id reprehenderit expedita, sed, tempora odio sapiente voluptatibus iste maxime molestiae
+                    quo. Eum vitae saepe voluptatibus sed!</p>
+            </li>
+        </ul>
+
+    </section>
+    <script>
+        function abrir(elemento){
+            console.log("elemento");
+
+            const paragrafo = elemento.parentElement.parentElement.querySelector("p");
+
+            /*paragrafo.style.display == "block";*/
+
+            if(paragrafo.style.height == paragrafo.scrollHeight + "px"){
+                paragrafo.style.height = "0px";
+                elemento.innerHTML = "+"; 
+            }
+            else{
+                paragrafo.style.height = paragrafo.scrollHeight + "px"; 
+                elemento.innerHTML = "-";   
+            }
+        }
+    </script>
+</body>
+
+</html>
